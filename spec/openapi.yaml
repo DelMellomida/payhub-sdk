@@ -1,0 +1,90 @@
+openapi: 3.0.3
+info:
+  title: PayHub SDK API Surface
+  version: 1.0.0
+  description: HTTP-shaped subset for Python SDK parity (fiat providers).
+
+paths:
+  /pay/create:
+    post:
+      summary: Create payment
+      operationId: payCreate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePaymentRequest'
+      responses:
+        '200':
+          description: Payment created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResult'
+
+  /pay/{payment_id}:
+    get:
+      summary: Get payment by PayHub ID
+      operationId: payGet
+      parameters:
+        - name: payment_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Payment status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResult'
+
+components:
+  schemas:
+    CreatePaymentRequest:
+      type: object
+      required: [amount]
+      properties:
+        amount:
+          type: integer
+          description: Amount in centavos
+        currency:
+          type: string
+          default: PHP
+        provider:
+          type: string
+          enum: [gcash, maya, paymongo]
+        description:
+          type: string
+        metadata:
+          type: object
+          additionalProperties: true
+
+    PaymentResult:
+      type: object
+      properties:
+        id:
+          type: string
+        provider_ref:
+          type: string
+        provider:
+          type: string
+        status:
+          type: string
+          enum: [pending, paid, failed, expired]
+        amount:
+          type: integer
+        currency:
+          type: string
+        checkout_url:
+          type: string
+          nullable: true
+        expires_at:
+          type: string
+          nullable: true
+        metadata:
+          type: object
+        created_at:
+          type: string

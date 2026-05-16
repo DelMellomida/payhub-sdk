@@ -1,0 +1,38 @@
+{
+  "name": "payhub-sdk",
+  "version": "1.0.0",
+  "description": "Unified Philippine payments and Stellar SDK",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@payhub/core": "1.0.0",
+    "@payhub/provider-gcash": "1.0.0",
+    "@payhub/provider-maya": "1.0.0",
+    "@payhub/provider-paymongo": "1.0.0",
+    "@payhub/provider-stellar": "1.0.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5"
+  },
+  "license": "MIT",
+  "keywords": ["payments", "philippines", "gcash", "maya", "paymongo", "stellar"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/payhub/payhub-sdk"
+  }
+}

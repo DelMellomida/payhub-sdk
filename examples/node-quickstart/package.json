@@ -1,0 +1,8 @@
+{
+  "name": "payhub-node-quickstart",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "payhub-sdk": "1.0.0"
+  }
+}

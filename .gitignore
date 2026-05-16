@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.turbo/
+*.log
+.env
+.env.local
+.env.*.local
+!.env.example
+.DS_Store
+sdk-python/.venv/
+sdk-python/**/__pycache__/
+sdk-python/dist/
+sdk-python/*.egg-info/
